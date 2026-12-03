@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "npm --prefix imperium run dev",
+    "build": "npm run build --prefix imperium",
+    "start": "npm run start --prefix imperium",
+    "lint": "npm run lint --prefix imperium",
+    "dev:lilasons": "next dev",
+    "build:lilasons": "next build"
   },
   "dependencies": {
     "framer-motion": "^13.4.4",
