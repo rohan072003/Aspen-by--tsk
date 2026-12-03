@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "npm --prefix imperium run dev",
-    "build": "npm --prefix imperium run build",
-    "start": "npm --prefix imperium run start",
-    "lint": "npm --prefix imperium run lint",
+    "build": "npm install --prefix imperium && npm run build --prefix imperium",
+    "start": "npm run start --prefix imperium",
+    "lint": "npm run lint --prefix imperium",
     "dev:lilasons": "next dev",
     "build:lilasons": "next build"
   },
