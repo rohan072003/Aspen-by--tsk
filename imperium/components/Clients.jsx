@@ -7,7 +7,7 @@ export default function Clients() {
 
   return (
     <section
-      className="clients-ribbon relative z-[2]"
+      className="clients-ribbon relative z-[2] hidden md:block"
       id="clients"
       aria-label="Organisations we work with"
     >

@@ -37,6 +37,3 @@ yarn-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# large scroll-hero frame sequence (local / CDN)
-/public/final_frames/
-
