@@ -31,7 +31,8 @@ export default function Booking() {
       if (!target) return;
       const interest = target.getAttribute("data-interest");
       if (!interest) return;
-      setForm((f) => ({ ...f, type: interest }));
+      const details = target.getAttribute("data-details");
+      setForm((f) => ({ ...f, type: interest, ...(details ? { details } : {}) }));
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

@@ -16,15 +16,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Same full-frame canvas scrub as the Lilasons real-estate hero.
- * Frames: public/final_frames/ezgif-frame-001 … FRAME_COUNT
+ * Frames: public/camera/ezgif-frame-001 … FRAME_COUNT
  * Overlay: only “Scroll to explore” hint (no clouds / fades).
  */
 
 const DESKTOP = { sequence: 1000, hold: 120, scrub: 0.28, lerp: 0.22 };
-const PHONE = { sequence: 1000, hold: 120, lerp: 0.28 };
+const PHONE = { sequence: 640, hold: 80, lerp: 0.28 };
 
-const COPY_LAST_FRAME = 56;
-const COPY_FADE_START = 32;
+/** Below this width/height ratio the frame is shown whole instead of cover-cropped (keep in sync with scroll-hero.css). */
+const PORTRAIT_RATIO = 0.9;
+const PORTRAIT_PAD = 0.04;
+
+const COPY_LAST_FRAME = 34;
+const COPY_FADE_START = 19;
 
 function frameLerpFactor(delta, baseLerp) {
   const d = Math.abs(delta);
@@ -55,6 +59,7 @@ export default function ScrollHero() {
   const canvasRef = useRef(null);
   const canvasWrapRef = useRef(null);
   const scrollHintRef = useRef(null);
+  const progressRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [phone, setPhone] = useState(false);
 
@@ -118,6 +123,9 @@ export default function ScrollHero() {
       lastDrawn = -1;
     };
 
+    const backdrop = document.createElement("canvas");
+    const bctx = backdrop.getContext("2d");
+
     const drawFrame = (index) => {
       const found = findDrawable(index);
       if (!found?.img) return null;
@@ -125,10 +133,49 @@ export default function ScrollHero() {
       const w = Math.max(1, Math.round(wrap.clientWidth || window.innerWidth));
       const h = Math.max(1, Math.round(wrap.clientHeight || window.innerHeight));
       const { img } = found;
-      const scale = Math.max(w / img.width, h / img.height);
-      const dw = img.width * scale;
-      const dh = img.height * scale;
-      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      const cover = Math.max(w / img.width, h / img.height);
+
+      if (w / h >= PORTRAIT_RATIO || !bctx) {
+        const dw = img.width * cover;
+        const dh = img.height * cover;
+        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        return found;
+      }
+
+      // Portrait: full frame (it carries baked-in captions) over a blurred fill.
+      backdrop.width = 36;
+      backdrop.height = Math.max(1, Math.round((36 * h) / w));
+      const bs = Math.max(backdrop.width / img.width, backdrop.height / img.height);
+      bctx.drawImage(
+        img,
+        (backdrop.width - img.width * bs) / 2,
+        (backdrop.height - img.height * bs) / 2,
+        img.width * bs,
+        img.height * bs,
+      );
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(backdrop, 0, 0, w, h);
+      ctx.fillStyle = "rgba(6, 14, 20, 0.62)";
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = w * PORTRAIT_PAD;
+      const dw = w - pad * 2;
+      const dh = (dw * img.height) / img.width;
+      const x = pad;
+      const y = (h - dh) / 2;
+      const r = Math.min(18, w * 0.04);
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, dw, dh, r);
+      ctx.clip();
+      ctx.drawImage(img, x, y, dw, dh);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.roundRect(x + 0.5, y + 0.5, dw - 1, dh - 1, r);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
       return found;
     };
 
@@ -157,6 +204,9 @@ export default function ScrollHero() {
           lastDrawn = display;
           syncOverlay(found.index);
           setReady(true);
+          if (progressRef.current) {
+            progressRef.current.style.transform = `scaleX(${found.index / (FRAME_COUNT - 1)})`;
+          }
         }
       }
 
@@ -319,7 +369,7 @@ export default function ScrollHero() {
 
   return (
     <section
-      id="home"
+      id="experience"
       ref={blockRef}
       className="relative w-full"
       style={{ height: `${totalVh}vh` }}
@@ -327,11 +377,7 @@ export default function ScrollHero() {
     >
       <div
         ref={canvasWrapRef}
-        className={
-          phone
-            ? "pointer-events-none sticky top-0 z-[1] h-[100dvh] w-full overflow-hidden bg-neutral-950"
-            : "pointer-events-none fixed inset-0 z-[1] h-dvh w-full overflow-hidden bg-neutral-950"
-        }
+        className="pointer-events-none sticky top-0 z-[1] h-[100dvh] w-full overflow-hidden bg-neutral-950"
       >
         <canvas
           ref={canvasRef}
@@ -339,20 +385,30 @@ export default function ScrollHero() {
           style={{ transform: "translateZ(0)" }}
         />
 
+        <div className="sh-portrait-ui" aria-hidden="true">
+          <span className="sh-eyebrow">
+            <span className="sh-eyebrow-dot" />
+            Aspen CCTV
+          </span>
+          <span className="sh-progress">
+            <span ref={progressRef} className="sh-progress-bar" />
+          </span>
+        </div>
+
         <div
           ref={scrollHintRef}
           className="pointer-events-none absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 sm:bottom-9"
           style={{ opacity: 1 }}
         >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-neutral-950 sm:text-[11px]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
             Scroll to explore
           </p>
           <motion.div
-            className="flex h-9 w-5 items-start justify-center rounded-full border border-neutral-800/45 pt-1.5"
+            className="flex h-9 w-5 items-start justify-center rounded-full border border-white/50 pt-1.5"
             aria-hidden="true"
           >
             <motion.span
-              className="block h-1.5 w-1 rounded-full bg-neutral-900"
+              className="block h-1.5 w-1 rounded-full bg-white"
               animate={{ y: [0, 11, 0] }}
               transition={{
                 duration: 1.6,
@@ -362,7 +418,7 @@ export default function ScrollHero() {
             />
           </motion.div>
           <motion.div
-            className="h-4 w-px origin-top bg-neutral-800/50"
+            className="h-4 w-px origin-top bg-white/50"
             animate={{ scaleY: [0.65, 1, 0.65], opacity: [0.4, 1, 0.4] }}
             transition={{
               duration: 1.6,

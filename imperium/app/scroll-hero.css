@@ -1,0 +1,79 @@
+/* ——— Scroll hero (camera sequence): portrait framing ——— */
+
+/* Frame geometry mirrors ScrollHero.jsx: pad 4vw each side, 16:9 frame centred. */
+.sh-portrait-ui {
+  display: none;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .sh-portrait-ui {
+    --sh-half: calc((100vw - 8vw) * 0.28125);
+
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: block;
+    pointer-events: none;
+    font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
+  }
+
+  .sh-eyebrow {
+    position: absolute;
+    left: 4vw;
+    bottom: calc(50% + var(--sh-half) + 1rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.36rem 0.8rem 0.36rem 0.62rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .sh-eyebrow-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #ff4d4d;
+    box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.2);
+    animation: sh-rec 1.6s ease-in-out infinite;
+  }
+
+  .sh-progress {
+    position: absolute;
+    left: 4vw;
+    right: 4vw;
+    top: calc(50% + var(--sh-half) + 1.1rem);
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .sh-progress-bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #0ecfff, #078eaf);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+}
+
+@keyframes sh-rec {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-eyebrow-dot {
+    animation: none;
+  }
+}

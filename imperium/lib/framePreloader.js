@@ -1,10 +1,10 @@
 /**
  * Scroll-frame cache for Aspen hero.
- * Source: public/final_frames — PNG frames (ezgif-frame-001 … 250).
+ * Source: public/camera — PNG frames (ezgif-frame-001 … 150).
  */
 
-export const FRAME_COUNT = 250;
-export const FRAME_DIR = "/final_frames";
+export const FRAME_COUNT = 150;
+export const FRAME_DIR = "/camera";
 
 export const LANDING_MIN_MS = 1800;
 export const LANDING_MAX_MS = 60000;

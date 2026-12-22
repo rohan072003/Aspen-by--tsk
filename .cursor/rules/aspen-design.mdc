@@ -1,0 +1,31 @@
+---
+description: Aspen site design standards — best-in-class UI/UX, Aspen palette, phone responsive
+alwaysApply: true
+---
+
+# Aspen design standards
+
+Applies to all UI work in `imperium/` (the Aspen Next.js app).
+
+## Quality bar
+- Every section must be world-class UI/UX: unique and creative in concept, but professional, clean and uncluttered.
+- Prefer one strong idea tied to Aspen's story (gate scan → HRMS → payroll → security) over decoration.
+- Motion is purposeful and smooth; always respect `prefers-reduced-motion` and pause offscreen loops.
+
+## Palette (from the hero)
+- Ink `#14181b`, mute `#5b6770`, line `#e6edf1`, soft `#f3f9fc`, white.
+- Cyan gradient `#0ecfff → #078eaf`, blue `#0a8fc2`, soft cyan glows `rgba(14,207,255,.15–.2)`.
+- Fonts: `var(--font-aspen-hero)` (Manrope) for headings, `var(--font-aspen-nav)` (DM Sans) for UI text.
+
+## Responsive (mandatory)
+- Everything built must work on phones (test at 390px) as well as tablet and desktop.
+- No horizontal page overflow; use `touch-action: pan-y` on horizontal drag areas.
+- Note: `MobileGate` currently hides the site under 767px — still build and verify mobile layouts.
+
+## Content source of truth
+- Client catalogues in `docs/client/`: `aspen-software-catalogue.pdf` (Time & Attendance, Leave, Visitor, Canteen, Payroll modules) and `aspen-security-catalogue.pdf` (CP PLUS / eSSL / ZKTeco CCTV, face terminals, smart locks, boom & flap barriers).
+- Use them for product names, features and specs; don't invent claims or numbers.
+
+## Conventions
+- Section styles live in their own CSS file in `imperium/app/` (e.g. `connected-hero.css`, `trust-strip.css`), imported from `globals.css`, with a short class prefix (`.ch-`, `.ts-`).
+- Client logos: trimmed, transparent PNG/SVG in `imperium/public/clients/trust/`.

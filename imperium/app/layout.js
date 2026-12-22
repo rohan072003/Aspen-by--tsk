@@ -1,8 +1,9 @@
 import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import AspenNav from "@/components/AspenNav";
-import Footer from "@/components/Footer";
-import MobileGate from "@/components/MobileGate";
+// import Footer from "@/components/Footer";
+import SiteFooter from "@/components/SiteFooter";
+// import MobileGate from "@/components/MobileGate";
 import { ASPEN } from "@/lib/aspen";
 
 const dmSans = DM_Sans({
@@ -40,11 +41,12 @@ export default function RootLayout({ children }) {
         style={{ fontFamily: "var(--font-aspen-nav), ui-sans-serif, system-ui" }}
       >
         <div className="aspen-root min-h-dvh">
-          <MobileGate />
+          {/* <MobileGate /> phone blocker removed: site is fully responsive */}
           <div className="aspen-desktop">
             <AspenNav />
             <main>{children}</main>
-            <Footer />
+            {/* <Footer /> superseded by SiteFooter */}
+            <SiteFooter />
           </div>
         </div>
       </body>

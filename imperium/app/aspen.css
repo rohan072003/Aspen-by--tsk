@@ -1,10 +1,18 @@
 :root {
-  --asp-ink: #100c22;
+  --asp-ink: #14181b;
   --asp-ink-2: #1d2433;
-  /* Brand blue (navbar CTA) — use this going forward */
-  --asp-blue: #6ba8d9;
-  --asp-blue-deep: #5a97c8;
-  --asp-blue-soft: rgba(107, 168, 217, 0.14);
+  --asp-blue: #0a8fc2;
+  --asp-blue-deep: #078eaf;
+  --asp-blue-soft: rgba(14, 207, 255, 0.12);
+
+  /* Shared button system: every CTA on the site is a pill using these. */
+  --btn-grad: linear-gradient(135deg, #0ecfff 0%, #078eaf 100%);
+  --btn-shadow: 0 12px 26px -12px rgba(7, 142, 175, 0.65);
+  --btn-shadow-hover: 0 18px 32px -14px rgba(7, 142, 175, 0.8);
+  --btn-line: #d3e6ee;
+  --btn-line-hover: #9fdcf0;
+  --btn-h: 2.75rem;
+  --btn-h-lg: 3.25rem;
   --asp-paper: #f3f4f8;
   --asp-white: #ffffff;
   --asp-line: #e3e6ee;
@@ -105,38 +113,50 @@
   color: var(--asp-blue-deep) !important;
 }
 
-@media (max-width: 767px) {
-  html,
-  body {
-    overflow: hidden !important;
-    height: 100%;
-  }
-
-  .aspen-desktop {
-    display: none !important;
-  }
-
-  .mobile-gate {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    padding: 1.25rem;
-    background:
-      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(107, 168, 217, 0.22), transparent 60%),
-      linear-gradient(180deg, #f7f9fc 0%, #e8eef6 100%);
-  }
-
-  .whatsapp-fab {
-    display: none !important;
-  }
-}
-
-.aspen-root a {
+:where(.aspen-root) a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Generic pill buttons (navbar, menus) — section CTAs use the same tokens. */
+.asp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--btn-h);
+  padding: 0 1.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-grad);
+  box-shadow: var(--btn-shadow);
+  font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.asp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.asp-btn:focus-visible {
+  outline: 2px solid #078eaf;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asp-btn {
+    transition: none;
+  }
 }
 
 .wrap {

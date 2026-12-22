@@ -4,25 +4,12 @@ import { useEffect, useState } from "react";
 import BrandMark from "@/components/BrandMark";
 
 const NAV = [
-  { label: "Solutions", href: "#solutions", dropdown: true },
-  { label: "Products", href: "#products", dropdown: true },
-  { label: "How it works", href: "#process" },
-  { label: "About Aspen", href: "#about" },
+  { label: "How it works", href: "#experience" },
+  { label: "Software", href: "#hrms" },
+  { label: "Devices", href: "#devices" },
+  { label: "For your team", href: "#sides" },
+  { label: "FAQ", href: "#faq" },
 ];
-
-function Chevron() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-      <path
-        d="M3 4.5 6 7.5 9 4.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export default function AspenNav() {
   const [open, setOpen] = useState(false);
@@ -54,7 +41,7 @@ export default function AspenNav() {
         <BrandMark className="shrink-0" />
 
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-6 text-[0.92rem] font-medium text-[#2a3142] lg:flex xl:gap-8"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-6 text-[0.92rem] font-medium text-[#14181b] lg:flex xl:gap-8"
           aria-label="Main navigation"
         >
           {NAV.map((item) => (
@@ -64,23 +51,22 @@ export default function AspenNav() {
               className="inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-[var(--asp-blue)]"
             >
               {item.label}
-              {item.dropdown ? <Chevron /> : null}
             </a>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2.5">
           <a
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--asp-blue)] px-3.5 text-[0.82rem] font-semibold text-white shadow-[0_12px_28px_-12px_rgba(107,168,217,0.65)] transition hover:brightness-105 sm:h-11 sm:px-5 sm:text-[0.9rem]"
+            className="asp-btn max-sm:px-4"
             href="#book"
           >
-            <span className="sm:hidden">Book</span>
-            <span className="hidden sm:inline">Book a consultation</span>
-            <span aria-hidden>↗</span>
+            <span className="sm:hidden">Book demo</span>
+            <span className="hidden sm:inline">Book a free demo</span>
+            <span aria-hidden>→</span>
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e3e6ee] bg-white text-[#100C22] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d3e6ee] bg-white text-[#14181b] lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -117,7 +103,7 @@ export default function AspenNav() {
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-3.5 text-[0.95rem] font-semibold text-[#100C22] hover:bg-[#f4f5f8]"
+                className="block rounded-full px-4 py-3.5 text-[0.95rem] font-semibold text-[#14181b] hover:bg-[#f3f9fc] hover:text-[#078eaf]"
               >
                 {item.label}
               </a>
@@ -125,11 +111,11 @@ export default function AspenNav() {
           ))}
           <li className="pt-2">
             <a
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--asp-blue)] text-[0.92rem] font-semibold text-white"
+              className="asp-btn w-full !min-h-[var(--btn-h-lg)]"
               href="#book"
               onClick={() => setOpen(false)}
             >
-              Book a consultation ↗
+              Book a free demo <span aria-hidden>→</span>
             </a>
           </li>
         </ul>
