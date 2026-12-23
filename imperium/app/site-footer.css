@@ -1,11 +1,14 @@
-/* ——— Site footer ——— */
+/* ——— Site footer (dark, matches navbar) ——— */
 
 .sf {
   position: relative;
   z-index: 2;
-  border-top: 1px solid #e6edf1;
-  background: #f3f9fc;
-  color: #14181b;
+  overflow: clip;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(50% 70% at 85% 0%, rgba(14, 207, 255, 0.1), transparent 70%),
+    #000;
+  color: #fff;
   font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
 }
 
@@ -15,7 +18,7 @@
   inset: -1px 0 auto;
   height: 2px;
   background: linear-gradient(90deg, transparent, #0ecfff 30%, #078eaf 70%, transparent);
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .sf-inner {
@@ -30,12 +33,22 @@
   gap: clamp(2rem, 4vw, 4rem);
 }
 
+.sf-logo {
+  display: inline-flex;
+}
+
+.sf-logo img {
+  display: block;
+  width: auto;
+  height: clamp(1.2rem, 2.2vw, 1.55rem);
+}
+
 .sf-brand p {
   max-width: 24rem;
-  margin: 1rem 0 0;
+  margin: 1.1rem 0 0;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: #5b6770;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .sf-flow {
@@ -53,12 +66,12 @@
   display: inline-flex;
   align-items: center;
   padding: 0.3rem 0.7rem;
-  border: 1px solid #e6edf1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.05);
   font-size: 0.76rem;
   font-weight: 600;
-  color: #3a464d;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .sf-flow li:not(:last-child)::after {
@@ -82,7 +95,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #078eaf;
+  color: #0ecfff;
 }
 
 .sf-links {
@@ -95,20 +108,20 @@
 }
 
 .sf-links a {
-  color: #14181b;
+  color: rgba(255, 255, 255, 0.78);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .sf-links a:hover,
 .sf-links a:focus-visible {
-  color: #0a8fc2;
+  color: #0ecfff;
 }
 
 .sf-address {
   max-width: 17rem;
   line-height: 1.55;
-  color: #5b6770;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .sf-bottom {
@@ -119,9 +132,9 @@
   gap: 0.75rem 1.5rem;
   margin-top: clamp(2.25rem, 4vw, 3rem);
   padding-top: 1.25rem;
-  border-top: 1px solid #e6edf1;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.84rem;
-  color: #5b6770;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .sf-top {
@@ -129,7 +142,7 @@
   align-items: center;
   gap: 0.4rem;
   font-weight: 600;
-  color: #14181b;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -146,7 +159,7 @@
 }
 
 .sf-top:hover {
-  color: #0a8fc2;
+  color: #0ecfff;
 }
 
 .sf-top:hover svg {

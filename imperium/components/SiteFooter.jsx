@@ -1,6 +1,4 @@
 import { ASPEN } from "@/lib/aspen";
-import BrandMark from "@/components/BrandMark";
-
 const EXPLORE = [
   { label: "How it works", href: "#experience" },
   { label: "HR software", href: "#hrms" },
@@ -24,7 +22,10 @@ export default function SiteFooter() {
         <div className="sf-inner">
           <div className="sf-grid">
             <div className="sf-brand">
-              <BrandMark />
+              <a href="#home" className="sf-logo" aria-label="Aspen Systems & Software home">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/aspen-logo.png" alt="Aspen Systems & Software" width={977} height={79} loading="lazy" />
+              </a>
               <p>Attendance, payroll and security systems for businesses and properties in Pune, Maharashtra.</p>
               <ol className="sf-flow" aria-label="How Aspen connects">
                 {FLOW.map((step) => (
