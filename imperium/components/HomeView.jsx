@@ -6,7 +6,7 @@ import SelfCheck from "@/components/SelfCheck";
 import HrmsModules from "@/components/HrmsModules";
 import DevicesCatalog from "@/components/DevicesCatalog";
 import BothSides from "@/components/BothSides";
-import Testimonials from "@/components/Testimonials";
+// import Testimonials from "@/components/Testimonials";
 import OwnersFaq from "@/components/OwnersFaq";
 import DemoBooking from "@/components/DemoBooking";
 
@@ -26,14 +26,14 @@ export default function HomeView() {
   return (
     <>
       {/* <Hero /> */}
-      <ConnectedHero />
       <ScrollHero />
+      <ConnectedHero />
       <TrustStrip />
       <SelfCheck />
       <HrmsModules />
       <DevicesCatalog />
       <BothSides />
-      <Testimonials />
+      {/* <Testimonials /> removed from the page */}
       <OwnersFaq />
       <DemoBooking />
 

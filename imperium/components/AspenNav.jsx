@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import BrandMark from "@/components/BrandMark";
-
 const NAV = [
   { label: "How it works", href: "#experience" },
   { label: "Software", href: "#hrms" },
@@ -33,22 +31,31 @@ export default function AspenNav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 font-[family-name:var(--font-aspen-nav)] transition-[background-color,box-shadow] duration-300 ${
         scrolled
-          ? "bg-white/95 shadow-[0_18px_40px_-24px_rgba(16,12,34,0.4)] backdrop-blur-xl"
-          : "bg-white/90 backdrop-blur-md"
-      } rounded-b-[1.5rem] sm:rounded-b-[1.75rem]`}
+          ? "bg-black/95 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+          : "bg-black/90 backdrop-blur-md"
+      } rounded-b-[1.5rem] border-b border-white/[0.06] sm:rounded-b-[1.75rem]`}
     >
       <div className="wrap flex min-h-[4.25rem] items-center justify-between gap-3 sm:min-h-[4.75rem] lg:gap-5">
-        <BrandMark className="shrink-0" />
+        <a href="#" className="inline-flex shrink-0 items-center" aria-label="Aspen Systems & Software home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/aspen-logo.png"
+            alt="Aspen Systems & Software"
+            width={977}
+            height={79}
+            className="h-[0.8rem] w-auto min-[400px]:h-[0.95rem] sm:h-[1.15rem] xl:h-[1.4rem]"
+          />
+        </a>
 
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-6 text-[0.92rem] font-medium text-[#14181b] lg:flex xl:gap-8"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-6 text-[0.92rem] font-medium text-white/75 lg:flex xl:gap-8"
           aria-label="Main navigation"
         >
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-[var(--asp-blue)]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-[#0ecfff]"
             >
               {item.label}
             </a>
@@ -66,7 +73,7 @@ export default function AspenNav() {
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d3e6ee] bg-white text-[#14181b] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition hover:border-[#0ecfff]/60 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -93,7 +100,7 @@ export default function AspenNav() {
       </div>
 
       <div
-        className={`overflow-hidden rounded-b-[1.5rem] border-t border-[#eceef3]/40 transition-[max-height,opacity] duration-300 lg:hidden sm:rounded-b-[1.75rem] ${
+        className={`overflow-hidden rounded-b-[1.5rem] border-t border-white/10 transition-[max-height,opacity] duration-300 lg:hidden sm:rounded-b-[1.75rem] ${
           open ? "max-h-[70svh] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -103,7 +110,7 @@ export default function AspenNav() {
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-full px-4 py-3.5 text-[0.95rem] font-semibold text-[#14181b] hover:bg-[#f3f9fc] hover:text-[#078eaf]"
+                className="block rounded-full px-4 py-3.5 text-[0.95rem] font-semibold text-white/85 hover:bg-white/[0.07] hover:text-[#0ecfff]"
               >
                 {item.label}
               </a>

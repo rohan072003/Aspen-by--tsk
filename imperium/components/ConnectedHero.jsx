@@ -60,14 +60,6 @@ const ICONS = {
   ),
 };
 
-const LOGOS = [
-  { name: "Bridgestone", src: "/clients/trust/bridgestone.svg", h: 0.85 },
-  { name: "Symbiosis", src: "/clients/trust/symbiosis.png", h: 1.05 },
-  { name: "Sodexo", src: "/clients/trust/sodexo.png", h: 1.3 },
-  { name: "Kaeser Compressors", src: "/clients/trust/kaeser.png", h: 1.35 },
-  { name: "FRDC", src: "/clients/trust/frdc.png", h: 1.4 },
-];
-
 const PATHS = {
   sync: "M168 236 C 200 236, 196 150, 228 150",
   calc: "M412 326 C 412 344, 452 340, 452 360",
@@ -344,23 +336,6 @@ export default function ConnectedHero() {
             <li>On-site installation</li>
             <li>Local Pune support</li>
           </motion.ul>
-
-          <motion.div
-            className="ch-trusted"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-          >
-            <span className="ch-trusted-label">Trusted at</span>
-            <div className="ch-trusted-logos">
-              {LOGOS.map((logo) => (
-                <span key={logo.name} className="ch-logo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={logo.src} alt={logo.name} loading="lazy" style={{ height: `${logo.h}rem` }} />
-                </span>
-              ))}
-            </div>
-          </motion.div>
         </div>
 
         <motion.div
