@@ -451,14 +451,6 @@
   background: linear-gradient(180deg, #ffffff 0%, #fbfdfe 100%);
 }
 
-.dv-model {
-  font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
-  font-size: 0.69rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #798994;
-}
-
 .dv-card-title {
   margin: 0.22rem 0 0;
   font-size: 1.02rem;

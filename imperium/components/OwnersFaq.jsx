@@ -43,7 +43,7 @@ const QUESTIONS = [
   {
     q: "Do you work with housing societies?",
     tag: "Residential",
-    a: "Yes. For apartment complexes and gated communities we survey entry lanes, lobbies and flats to plan CP PLUS CCTV cameras, eSSL boom and flap barriers, visitor passes, video door phones and ZKTeco smart door locks.",
+    a: "Yes. For apartment complexes and gated communities we survey entry lanes, lobbies and flats to plan CCTV cameras, boom and flap barriers, visitor passes, video door phones and smart door locks.",
     cta: {
       label: "Plan society security",
       href: "#book",

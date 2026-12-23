@@ -34,15 +34,14 @@ const SITE_PRESETS = [
   },
 ];
 
-// First 8 match the 4x2 showcase layout; last 3 are additional flagship models from docs/client/aspen-security-catalogue.pdf.
+// First 8 match the 4x2 showcase layout; last 3 are additional flagship models.
 const DEVICES = [
   {
     id: "vesta",
     title: "Face Recognition Terminal",
-    model: "eSSL · AiFace Vesta+ PoE",
     cat: "Access",
     hrmsSync: true,
-    image: "/products/aiface-vesta.png",
+    image: "/products/devices/face-terminal.jpg",
     body: "Touchless attendance and door access with anti-spoofing against photos, video and 3D masks.",
     specs: ["≤ 0.5 s scan", "6,000 faces", "-30 to 60 °C"],
     interest: "Biometric access",
@@ -51,10 +50,9 @@ const DEVICES = [
   {
     id: "arion",
     title: "Face Terminal, Large Display",
-    model: "eSSL · AiFace Arion",
     cat: "Access",
     hrmsSync: true,
-    image: "/products/aiface-arion.png",
+    image: "/products/devices/face-terminal-large.jpg",
     body: "Face, fingerprint, card and PIN on one terminal — built for busy gates, lobbies and staff attendance.",
     specs: ["Face + print", "6,000 users", "Wi-Fi · TCP/IP"],
     interest: "Biometric access",
@@ -63,10 +61,9 @@ const DEVICES = [
   {
     id: "bullet-mount",
     title: "Dual-Light Bullet Camera with Mount",
-    model: "CP PLUS · CP-URC-TC51PL3C",
     cat: "CCTV",
     hrmsSync: false,
-    image: "/products/cp-urc-tc51.jpg",
+    image: "/products/devices/bullet-camera.jpg",
     body: "Colour night vision for gates, compound walls and perimeters with integrated junction mount.",
     specs: ["Dual-light", "Outdoor rated", "Gate & perimeter"],
     interest: "CCTV cameras",
@@ -75,7 +72,6 @@ const DEVICES = [
   {
     id: "flap-single",
     title: "Flap Barrier",
-    model: "eSSL · FB-E-1000",
     cat: "Barriers",
     hrmsSync: true,
     image: "/products/devices/flap-fbe1000.jpg",
@@ -87,7 +83,6 @@ const DEVICES = [
   {
     id: "flap-multi",
     title: "Multi-Lane Flap / Swing Barrier",
-    model: "eSSL · FB-E-2216",
     cat: "Barriers",
     hrmsSync: true,
     image: "/products/devices/flap-fbe2216.jpg",
@@ -99,10 +94,9 @@ const DEVICES = [
   {
     id: "vdp-std",
     title: "Video Door Phone",
-    model: "CP PLUS · CP-UVK-701A",
     cat: "Door entry",
     hrmsSync: false,
-    image: "/products/cp-uvk-701a.jpg",
+    image: "/products/devices/door-phone.jpg",
     body: "See and speak to visitors on the indoor screen before unlocking the door or lobby.",
     specs: ["Indoor screen", "Two-way audio", "Door release"],
     interest: "Security consultation",
@@ -111,10 +105,9 @@ const DEVICES = [
   {
     id: "vdp-touch",
     title: "Video Door Phone, Outdoor Unit",
-    model: "CP PLUS · CP-UVK-711M",
     cat: "Door entry",
     hrmsSync: false,
-    image: "/products/cp-uvk-711m.jpg",
+    image: "/products/devices/door-phone-outdoor.jpg",
     body: "Weatherproof gate and lobby camera station paired with a wide graphical indoor monitor.",
     specs: ["Gate + lobby", "Wide monitor", "Intercom UI"],
     interest: "Security consultation",
@@ -123,10 +116,9 @@ const DEVICES = [
   {
     id: "bullet-8mp",
     title: "8MP Dual-Light Bullet Camera",
-    model: "CP PLUS · CP-UNC-TC81L5C",
     cat: "CCTV",
     hrmsSync: false,
-    image: "/products/devices/bullet-8mp.jpg",
+    image: "/products/devices/bullet-camera-8mp.jpg",
     body: "4K Ultra-HD gate and driveway bullet with Starlight, smart human/vehicle tripwire and built-in mic.",
     specs: ["8MP 4K", "IR 50 m · Warm 30 m", "IP67 · PoE"],
     interest: "CCTV cameras",
@@ -135,10 +127,9 @@ const DEVICES = [
   {
     id: "boom-dc",
     title: "6 m DC Boom Barrier",
-    model: "eSSL · BG-DC-101",
     cat: "Barriers",
     hrmsSync: false,
-    image: "/products/devices/boom-bgdc101.jpg",
+    image: "/products/devices/boom-barrier.jpg",
     body: "Brushless DC vehicle barrier with telescopic 6 m arm, manual hand wheel and UHF / loop support.",
     specs: ["6 m in 6 s", "2M cycles · IP54", "Loop · Radar · UHF"],
     interest: "Gate automation and barriers",
@@ -147,10 +138,9 @@ const DEVICES = [
   {
     id: "ptz-32x",
     title: "2MP 32× IR PTZ Speed Dome",
-    model: "CP PLUS · CP-UNP-E3221L18",
     cat: "CCTV",
     hrmsSync: false,
-    image: "/products/devices/ptz-32x.jpg",
+    image: "/products/devices/ptz-dome.jpg",
     body: "Pan, tilt and 32× optical zoom with auto-tracking — one camera watches an entire gate or yard.",
     specs: ["32× optical", "IR 180 m", "IP67 · IK10 · PoE+"],
     interest: "CCTV cameras",
@@ -159,10 +149,9 @@ const DEVICES = [
   {
     id: "lock-hbl400",
     title: "Face Recognition Smart Lock",
-    model: "ZKTeco · HBL400",
     cat: "Door entry",
     hrmsSync: false,
-    image: "/products/devices/lock-hbl400.jpg",
+    image: "/products/devices/smart-lock.jpg",
     body: "Automatic aluminium-alloy door lock with 3D face, fingerprint, IC card, PIN and Wi-Fi mobile app.",
     specs: ["Face + print", "Wi-Fi app", "Indoor viewer"],
     interest: "Smart door locks",
@@ -210,7 +199,7 @@ export default function DevicesCatalog() {
 
   const presetDetails = activePreset
     ? `Site survey request (${activePreset.label}):\n${visibleDevices
-        .map((d) => `- ${d.title} (${d.model})`)
+        .map((d) => `- ${d.title}`)
         .join("\n")}`
     : "";
 
@@ -361,7 +350,7 @@ export default function DevicesCatalog() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.image}
-                    alt={`${item.title} (${item.model})`}
+                    alt={item.title}
                     className="dv-img"
                     loading="lazy"
                     decoding="async"
@@ -369,7 +358,6 @@ export default function DevicesCatalog() {
                 </div>
 
                 <div className="dv-body">
-                  <span className="dv-model">{item.model}</span>
                   <h3 className="dv-card-title">{item.title}</h3>
                   <p className="dv-card-copy">{item.body}</p>
 
@@ -383,7 +371,7 @@ export default function DevicesCatalog() {
                     <a
                       href="#book"
                       data-interest={item.interest}
-                      data-details={`Interested in hardware quote: ${item.title} (${item.model})`}
+                      data-details={`Interested in hardware quote: ${item.title}`}
                       className="dv-quote"
                     >
                       Get a quote
