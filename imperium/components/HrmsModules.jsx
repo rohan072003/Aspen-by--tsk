@@ -338,7 +338,7 @@ export default function HrmsModules() {
             return (
               <motion.article
                 key={mod.id}
-                className={`hm-card${isFocus ? " is-focus" : ""}${isLinked ? " is-linked" : ""}${isDim ? " is-dim" : ""}`}
+                className={`hm-card${i % 2 === 1 ? " is-alt3" : ""}${i % 4 === 1 || i % 4 === 2 ? " is-alt2" : ""}${isFocus ? " is-focus" : ""}${isLinked ? " is-linked" : ""}${isDim ? " is-dim" : ""}`}
                 onMouseEnter={() => setHovered(mod.id)}
                 onFocus={() => setHovered(mod.id)}
                 onBlur={() => setHovered(null)}
@@ -351,11 +351,6 @@ export default function HrmsModules() {
                   delay: reduce ? 0 : (i % 3) * 0.06 + Math.floor(i / 3) * 0.07,
                 }}
               >
-                <span
-                  className="hm-card-bg"
-                  aria-hidden
-                  style={{ backgroundImage: `url(/hrms/${mod.id}.jpg)` }}
-                />
                 <div className="hm-card-top">
                   <span className="hm-icon" aria-hidden>
                     {mod.icon}

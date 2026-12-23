@@ -387,38 +387,56 @@
   opacity: 0.72;
 }
 
+/* Light / dark checkerboard: --dk is 1 on dark cards. 3 cols: odd items; 2 cols: items 2,3,6…; 1 col: odd items. */
 .hm-card {
   isolation: isolate;
   overflow: hidden;
+  --dk: 0;
+  --mx: calc(var(--dk) * 100%);
+  --c-bg: color-mix(in srgb, #0a2230 var(--mx), #ffffff);
+  --c-line: color-mix(in srgb, #1b3f50 var(--mx), #e6edf1);
+  --c-title: color-mix(in srgb, #ffffff var(--mx), #14181b);
+  --c-body: color-mix(in srgb, #a7bcc7 var(--mx), #5b6770);
+  --c-tag-bg: color-mix(in srgb, #123242 var(--mx), #f3f9fc);
+  --c-tag-line: color-mix(in srgb, #24505f var(--mx), #e6edf1);
+  --c-tag-ink: color-mix(in srgb, #9fb6c2 var(--mx), #5b6770);
+  --c-accent: color-mix(in srgb, #0ecfff var(--mx), #078eaf);
+  --c-icon-bg: color-mix(in srgb, #0f3b4e var(--mx), #ebfaff);
+  --c-live-bg: color-mix(in srgb, #10303f var(--mx), #f3f9fc);
+  --c-live-line: color-mix(in srgb, #1f4a5c var(--mx), #e3eef3);
+  --c-live-ink: color-mix(in srgb, #d3e4ec var(--mx), #334048);
+  --c-live-on-bg: color-mix(in srgb, #12465c var(--mx), #effaff);
+  --c-live-on-line: color-mix(in srgb, #23647e var(--mx), #c8eaf6);
+  --c-cy-badge: color-mix(in srgb, #86e8ff var(--mx), #066e89);
+  --c-foot-line: color-mix(in srgb, #1b3f50 var(--mx), #eef3f6);
+  background: var(--c-bg);
+  border-color: var(--c-line);
 }
 
-/* Faint module photo, strongest top-right so copy stays on clean white. */
-.hm-card-bg {
+.hm-card.is-alt3 {
+  --dk: 1;
+}
+
+/* Soft cyan glow in the corner of dark cards */
+.hm-card::before {
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.16;
-  mask-image: linear-gradient(200deg, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 78%);
-  -webkit-mask-image: linear-gradient(200deg, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 78%);
-  transition:
-    opacity 0.4s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  opacity: var(--dk);
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(14, 207, 255, 0.2), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.03), transparent 50%);
 }
 
-.hm-card.is-focus .hm-card-bg {
-  opacity: 0.28;
-  transform: scale(1.04);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hm-card-bg {
-    transition: none;
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hm-card.is-alt3 {
+    --dk: 0;
   }
 
-  .hm-card.is-focus .hm-card-bg {
-    transform: none;
+  .hm-card.is-alt2 {
+    --dk: 1;
   }
 }
 
@@ -435,10 +453,10 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid rgba(14, 207, 255, 0.24);
+  border: 1px solid rgba(14, 207, 255, 0.28);
   border-radius: 0.85rem;
-  background: linear-gradient(145deg, #ebfaff, #dff6fd);
-  color: var(--hm-cy2);
+  background: var(--c-icon-bg);
+  color: var(--c-accent);
   transition:
     background 0.28s ease,
     border-color 0.28s ease,
@@ -468,13 +486,13 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.24rem 0.6rem;
-  border: 1px solid var(--hm-line);
+  border: 1px solid var(--c-tag-line);
   border-radius: 999px;
-  background: var(--hm-soft);
+  background: var(--c-tag-bg);
   font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
   font-size: 0.69rem;
   font-weight: 600;
-  color: var(--hm-mute);
+  color: var(--c-tag-ink);
   white-space: nowrap;
   transition:
     border-color 0.25s ease,
@@ -484,8 +502,8 @@
 
 .hm-tag.is-linked {
   border-color: rgba(14, 207, 255, 0.55);
-  background: rgba(14, 207, 255, 0.1);
-  color: var(--hm-cy2);
+  background: rgba(14, 207, 255, 0.12);
+  color: var(--c-accent);
 }
 
 .hm-tag-dot {
@@ -501,7 +519,7 @@
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  color: var(--hm-ink);
+  color: var(--c-title);
 }
 
 .hm-card-body {
@@ -509,7 +527,7 @@
   font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
   font-size: 0.9rem;
   line-height: 1.58;
-  color: var(--hm-mute);
+  color: var(--c-body);
 }
 
 /* Live micro-readout inside each card */
@@ -525,16 +543,16 @@
   justify-content: space-between;
   gap: 0.55rem;
   padding: 0.52rem 0.62rem 0.52rem 0.68rem;
-  border: 1px solid #e3eef3;
+  border: 1px solid var(--c-live-line);
   border-radius: 0.72rem;
-  background: var(--hm-soft);
+  background: var(--c-live-bg);
   font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
 }
 
 .hm-card.is-focus .hm-live-inner,
 .hm-card.is-linked .hm-live-inner {
-  border-color: #c8eaf6;
-  background: #effaff;
+  border-color: var(--c-live-on-line);
+  background: var(--c-live-on-bg);
 }
 
 .hm-live-left {
@@ -545,7 +563,7 @@
   font-size: 0.76rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #334048;
+  color: var(--c-live-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -556,7 +574,7 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--hm-cy2);
+  background: var(--c-accent);
 }
 
 .hm-live-badge {
@@ -577,7 +595,7 @@
 
 .hm-live-badge.is-cy {
   background: rgba(14, 207, 255, 0.15);
-  color: #066e89;
+  color: var(--c-cy-badge);
 }
 
 .hm-live-badge.is-warn {
@@ -593,7 +611,7 @@
 .hm-card-foot {
   margin-top: 0.9rem;
   padding-top: 0.85rem;
-  border-top: 1px solid #eef3f6;
+  border-top: 1px solid var(--c-foot-line);
 }
 
 .hm-cta-link {
@@ -603,7 +621,7 @@
   font-family: var(--font-aspen-nav), ui-sans-serif, system-ui;
   font-size: 0.87rem;
   font-weight: 700;
-  color: var(--hm-cy2);
+  color: var(--c-accent);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -614,7 +632,7 @@
 }
 
 .hm-cta-link:hover {
-  color: var(--hm-blue);
+  color: color-mix(in srgb, #ffffff var(--mx), #0a8fc2);
 }
 
 .hm-cta-link:hover span {
